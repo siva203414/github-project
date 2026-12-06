@@ -32,6 +32,8 @@ jobs:
         with:
           args: >
             -Dsonar.qualitygate.wait=true
+      - name: Docker Build
+        run: docker build -t resume-matching:${{ github.sha }} .
       - name: Docker Hub Login
         uses: docker/login-action@v3
         with:
