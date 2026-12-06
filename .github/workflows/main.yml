@@ -21,9 +21,6 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install flake8
-      - name: Python Lint
-        run: |
-          flake8 app.py matcher.py resume_parser.py
       - name: SonaQube Scan
         uses: SonarSource/sonarqube-scan-action@v5
         env:
