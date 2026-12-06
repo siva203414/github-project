@@ -58,7 +58,7 @@ jobs:
           kubectl apply -f k8s/deployment.yml
           kubectl apply -f k8s/service.yml
           kubectl set image deployment/resume-app \
-        app=sivakumar203414/resume-matching:${{ github.sha }}
+             app=sivakumar203414/resume-matching:${{ github.sha }}
       - name: Verify Deployment
         run: |
           kubectl rollout status deployment/resume-app \
