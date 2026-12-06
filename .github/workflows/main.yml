@@ -57,11 +57,11 @@ jobs:
         run: |
           kubectl apply -f k8s/deployment.yml
           kubectl apply -f k8s/service.yml
-          kubectl set image deployment/resume-app \
-             app=sivakumar203414/resume-matching:${{ github.sha }}
+          kubectl set image deployment/resume-screening-deployment \
+            resume-screening-container=sivakumar203414/resume-matching:${{ github.sha }}
       - name: Verify Deployment
         run: |
-          kubectl rollout status deployment/resume-app \
+          kubectl rollout status deployment/resume-screening-deployment \
             --timeout=180s
           kubectl get pods
           kubectl get svc
